@@ -99,7 +99,7 @@ const SavedItems = () => {
           </div>
           <div className="space-y-2">
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              Type: {palette.type}
+              Type: {palette.paletteType}
             </p>
             <div className="flex flex-col sm:flex-row gap-2">
               <button

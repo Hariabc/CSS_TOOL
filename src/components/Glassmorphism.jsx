@@ -33,9 +33,10 @@ const Glassmorphism = () => {
   };
 
   const saveToLocalStorage = () => {
-    const savedGlassEffects = JSON.parse(localStorage.getItem('glassEffects') || '[]');
+    const savedGlassEffects = JSON.parse(localStorage.getItem('savedGlassEffects') || '[]');
 
     const newEffect = {
+      id: Date.now().toString(),
       blur,
       opacity,
       borderWidth,
@@ -43,10 +44,12 @@ const Glassmorphism = () => {
       backgroundColor,
       borderRadius,
       shadow,
+      cssCode,
+      createdAt: new Date().toISOString(),
     };
 
     savedGlassEffects.push(newEffect);
-    localStorage.setItem('glassEffects', JSON.stringify(savedGlassEffects));
+    localStorage.setItem('savedGlassEffects', JSON.stringify(savedGlassEffects));
     alert('Glass Effect Saved!');
   };
 
